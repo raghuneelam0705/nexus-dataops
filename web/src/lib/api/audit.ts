@@ -16,10 +16,18 @@ export async function getAudits(
     page: String(page),
     pageSize: String(pageSize),
   });
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
 
-  const response = await fetch(
-    `/api/audit?${params.toString()}`
+  const url = new URL(
+    `/api/audit?${params.toString()}`,
+    baseUrl
   );
+
+  const response = await fetch(url.toString(), {
+    cache: "no-store",
+  });
+
 
   if (!response.ok) {
     throw new Error("Failed to fetch audit records");
